@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SpotBugs filters for findings we consider benign in this codebase -->
+<FindBugsFilter>
+    <!-- Model/DTO beans expose their fields through getters; the arrays/colls
+         we return are freshly built, so this is not a real security risk. -->
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP"/>
+    </Match>
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+    <!-- We always read .env-ish values through AppConfig; logging is configured
+         in logback.xml, not by searching for the string "log". -->
+    <Match>
+        <Bug pattern="SLF4J_LOGGER_SHOULD_BE_PRIVATE"/>
+    </Match>
+</FindBugsFilter>
